@@ -39,6 +39,26 @@ export const publicRoutes = [
         method: "GET",
         path: "/auth/google/callback",
     },
+    {
+        method: "GET",
+        path: "/products/brands",
+    },
+    {
+        method: "GET",
+        path: "/products/brands/:idOrSlug",
+    },
+    {
+        method: "GET",
+        path: "/products",
+    },
+    {
+        method: "GET",
+        path: "/products/:idOrSlug",
+    },
+    {
+        method: "GET",
+        path: "/products/:idOrSlug/related",
+    },
 ] as const;
 
 const rbacRules: RbacRule[] = [

@@ -19,6 +19,8 @@ config({ path: resolve(process.cwd(), "../../.env") });
 const PORT = process.env.PORT || 5000;
 const AUTH_SERVICE_URL =
     process.env.AUTH_SERVICE_URL || "http://localhost:5001";
+const PRODUCTS_SERVICE_URL =
+    process.env.PRODUCTS_SERVICE_URL || "http://localhost:5003";
 
 const app = express();
 
@@ -57,6 +59,16 @@ app.use(
         target: AUTH_SERVICE_URL,
         changeOrigin: true,
         pathRewrite: (path) => `/user${path}`,
+    }),
+);
+
+app.use(
+    "/products",
+    gatewayAuth,
+    createProxyMiddleware({
+        target: PRODUCTS_SERVICE_URL,
+        changeOrigin: true,
+        pathRewrite: (path) => `/products${path}`,
     }),
 );
 

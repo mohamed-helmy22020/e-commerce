@@ -13,7 +13,7 @@ import { startKafka } from "./services/email.service";
 config({ path: resolve(process.cwd(), ".env") });
 config({ path: resolve(process.cwd(), "../../.env") });
 
-const PORT = process.env.EMAIL_PORT || 3002;
+const PORT = process.env.EMAIL_PORT || 5002;
 
 const app = express();
 
